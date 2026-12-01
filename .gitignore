@@ -1,50 +1,34 @@
-# System files
-# ------------
+# Kirby core and Composer dependencies (installed via `composer install`)
+/kirby/
+/vendor/
 
-Icon
-.DS_Store
-
-# Temporary files
-# ---------------
-
+# Generated thumbnails and media
 /media/*
 !/media/index.html
 
-# Lock files
-# ---------------
-
+# Lock files written by Kirby
 .lock
 
-# Editors
-# (sensitive workspace files)
-# ---------------------------
+# Runtime data, never commit
+/site/cache/*
+!/site/cache/index.html
+/site/accounts/*
+!/site/accounts/index.html
+/site/sessions/*
+!/site/sessions/index.html
+/site/config/.license
+/site/logs/
+
+# System and editor files
+.DS_Store
+Icon
 *.sublime-workspace
 /.vscode
 /.idea
 
-# -------------SECURITY-------------
-# NEVER publish these files via Git!
-# -------------SECURITY-------------
+/content
+/site/plugins/kirby-libvips/
 
-# Cache Files
-# ---------------
-
-/site/cache/*
-!/site/cache/index.html
-
-# Accounts
-# ---------------
-
-/site/accounts/*
-!/site/accounts/index.html
-
-# Sessions
-# ---------------
-
-/site/sessions/*
-!/site/sessions/index.html
-
-# License
-# ---------------
-
-/site/config/.license
+# Content folders replaced by the migration importer (site/plugins/jtes/bin/import.php)
+/content.backup-*
+/content.import
