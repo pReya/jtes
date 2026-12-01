@@ -1,0 +1,4 @@
+/* social icon picker (site.yml): badges at their size on the site */
+.k-toggles-input:has(.k-icon[data-type^="social-"]) {
+	--icon-size: 22px;
+}

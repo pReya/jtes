@@ -29,6 +29,18 @@ Icon
 /content
 /site/plugins/kirby-libvips/
 
-# Content folders replaced by the migration importer (site/plugins/jtes/bin/import.php)
+# The content import from the migration (script and its content folders): local only
+/site/import/
 /content.backup-*
 /content.import
+
+# Docker dev setup: local only
+/Dockerfile
+/compose.yaml
+/compose.override.yaml
+/docker/
+
+# Only the main config is part of the site. Host configs (config.<host>.php,
+# env.php) belong to one machine, redirects.php is written by the importer.
+/site/config/*
+!/site/config/config.php
