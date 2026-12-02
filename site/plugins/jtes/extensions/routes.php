@@ -1,6 +1,7 @@
 <?php
 
 use Kirby\Cms\Response;
+use Kirby\Filesystem\F;
 use Kirby\Toolkit\Str;
 
 return [
@@ -47,13 +48,13 @@ return [
 	],
 
 	/**
-	 * Old slugs and the rules of the WordPress Redirection plugin,
-	 * see site/config/redirects.php (written by the migration exporter)
+	 * Other old paths: site/config/redirects.php returns an array of
+	 * old path => new path. The file is optional and not in Git.
 	 */
 	[
 		'pattern' => '(:all)',
 		'action'  => function (string $path) {
-			$redirects = require kirby()->root('config') . '/redirects.php';
+			$redirects = F::load(kirby()->root('config') . '/redirects.php', [], allowOutput: false);
 			$target    = $redirects[trim($path, '/')] ?? null;
 
 			if ($target !== null) {
