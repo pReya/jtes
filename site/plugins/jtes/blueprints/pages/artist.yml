@@ -1,0 +1,58 @@
+title: Artist
+icon: user
+
+# no listed status: artists are sorted by title, a sort number has no use
+status:
+  draft: true
+  unlisted:
+    label: Öffentlich
+    text: Die Seite ist öffentlich.
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      sets:
+        type: pagelist
+        label: Sets
+        query: page.sets
+        sortBy: date desc
+        limit: 20
+        image:
+          query: page.cover.toFile
+          cover: true
+        info: '{{ page.date.toDate("dd.MM.yyyy") }}'
+  sidebar:
+    width: 1/3
+    fields:
+      aliases:
+        label: Andere Schreibweisen
+        type: tags
+        icon: user
+        accept: all
+        separator: "|"
+        help: Namen, unter denen der Artist in Sets auch steht, z. B. mit Zusatz oder anderer Schreibweise.
+      linksHeadline:
+        label: Profile
+        type: headline
+        numbered: false
+      facebook:
+        label: Facebook
+        type: url
+        icon: facebook
+      instagram:
+        label: Instagram
+        type: url
+        icon: instagram
+      soundcloud:
+        label: SoundCloud
+        type: url
+        icon: audio
+      website:
+        label: Website
+        type: url
+        icon: url
+        help: Anderes Profil oder eigene Seite
+      info:
+        type: info
+        text: Sets werden über den Namen verknüpft – der Titel dieser Seite (oder eine andere Schreibweise) muss dem Namen im Feld „Artists“ des Sets entsprechen. Artists ohne eigene Seite haben trotzdem eine Seite auf der Website, nur ohne Profil-Links.

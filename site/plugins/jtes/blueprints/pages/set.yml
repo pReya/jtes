@@ -1,0 +1,130 @@
+title: Set
+icon: headphones
+# the date handler is intl, so this is an ICU pattern
+num: '{{ page.date.toDate("yyyyMMddHHmm") }}'
+
+options:
+  # the title is derived from the set fields or the titleOverride field (see models/set.php)
+  changeTitle: false
+
+# No create dialog: title and slug come from templates and there are no
+# dialog fields, so Kirby creates the draft right away ("#<next number>")
+# and opens it. Everything is filled in on the page; number, title and
+# (while a draft) slug follow the fields (see models/set.php).
+# This only works while a list offers a single blueprint (sets.yml).
+create:
+  title: '{< page.composedTitle(page.nextNumber) >}'
+  slug: '{{ page.composedSlug(page.nextNumber) }}'
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      setHeadline:
+        label: Set
+        type: headline
+      number:
+        label: Nummer
+        type: number
+        min: 1
+        step: 1
+        validate: integer
+        required: true
+        width: 1/4
+        help: Wird beim Anlegen automatisch vergeben.
+      artists:
+        label: Artists
+        type: tags
+        icon: user
+        accept: all
+        separator: "|"
+        max: 6
+        required: true
+        width: 3/4
+        options:
+          type: query
+          query: site.setValues("artists")
+        help: Name so, wie er im Titel stehen soll; mehrere bei b2b-Sets. Jeder Name bekommt automatisch eine Artist-Seite. Profil-Links kommen von einer Seite unter „Artists“ mit demselben Namen.
+      subtitle:
+        label: Titelzusatz
+        type: text
+        width: 1/2
+        placeholder: Club, Festivalbühne, Podcast-Name …
+        help: Steht im Titel hinter dem Artist, so wie es im Titel erscheinen soll.
+      # recordedPrecision (day/month/year) has no field: the import sets it
+      # for old sets with an incomplete date, new sets are always "day"
+      recordedOn:
+        label: Gespielt am
+        type: date
+        display: DD.MM.YYYY
+        width: 1/2
+        help: Tag, an dem das Set gespielt oder veröffentlicht wurde.
+      # {< >} keeps "&" in artist names unescaped in the placeholder
+      titleOverride:
+        label: Eigener Titel
+        type: text
+        icon: title
+        placeholder: '{< page.composedTitle >}'
+        help: Optional. Leer lassen, um den Titel aus Nummer, Artists, Titelzusatz und Datum zu erzeugen.
+      setLine:
+        type: line
+      detailsHeadline:
+        label: Angaben zum Set
+        type: headline
+        numbered: false
+      setType: fields/set-type
+      event:
+        label: Event
+        type: tags
+        icon: star
+        max: 1
+        accept: all
+        separator: "|"
+        width: 1/2
+        options:
+          type: query
+          query: site.setValues("event")
+        help: Festival, Party- oder Podcast-Reihe
+      venue:
+        label: Location
+        type: tags
+        icon: pin
+        max: 1
+        accept: all
+        separator: "|"
+        width: 1/3
+        options:
+          type: query
+          query: site.setValues("venue")
+        help: Club oder Bühne
+      city:
+        label: Stadt
+        type: tags
+        icon: home
+        max: 1
+        accept: all
+        separator: "|"
+        width: 1/3
+        options:
+          type: query
+          query: site.setValues("city")
+      country:
+        label: Land
+        type: tags
+        icon: globe
+        max: 1
+        accept: all
+        separator: "|"
+        width: 1/3
+        options:
+          type: query
+          query: site.setValues("country")
+        help: Deutscher Name, z. B. Niederlande
+      contentLine:
+        type: line
+      content: fields/post-content
+  sidebar:
+    width: 1/3
+    fields:
+      meta: fields/post-meta
+      files: fields/post-files

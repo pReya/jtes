@@ -1,0 +1,28 @@
+title: Kategorie
+icon: list-bullet
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      tag:
+        label: Tag
+        type: text
+        default: Podcast
+        required: true
+        help: Listet alle Sets mit diesem Tag.
+      intro:
+        label: Einleitung
+        type: textarea
+        size: small
+      embed:
+        label: Player
+        type: url
+        help: Optional, z. B. die SoundCloud-Playlist der Podcast-Reihe. Wird unter der Einleitung angezeigt.
+  sidebar:
+    width: 1/3
+    fields:
+      files:
+        type: filelist
+        label: Bilder
+        blueprint: image

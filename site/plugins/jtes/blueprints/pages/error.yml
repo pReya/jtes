@@ -1,0 +1,11 @@
+title: Fehlerseite
+icon: alert
+options:
+  delete: false
+  changeSlug: false
+  changeStatus: false
+
+fields:
+  text:
+    label: Text
+    type: textarea

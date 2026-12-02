@@ -1,0 +1,13 @@
+title: Festival-Jahr
+icon: calendar
+
+fields:
+  sets:
+    label: Festival-Artikel
+    type: pagepicker
+    query: site.find("sets").children.listed.template("festival")
+    help: Werden im Menü als dritte Ebene angezeigt.
+  intro:
+    label: Einleitung
+    type: textarea
+    size: small

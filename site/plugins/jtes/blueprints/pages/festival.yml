@@ -1,0 +1,19 @@
+title: Festival-Artikel
+icon: star
+# the date handler is intl, so this is an ICU pattern
+num: '{{ page.date.toDate("yyyyMMddHHmm") }}'
+
+create:
+  fields:
+    - date
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      content: fields/post-content
+  sidebar:
+    width: 1/3
+    fields:
+      meta: fields/post-meta
+      files: fields/post-files

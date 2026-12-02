@@ -1,0 +1,10 @@
+title: Vorschaubild
+# originals larger than 2400 px are scaled down on upload
+extends: partials/original-image
+accept:
+  mime: image/jpeg, image/png, image/webp
+  minwidth: 600
+fields:
+  alt:
+    label: Alternativtext
+    type: text

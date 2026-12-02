@@ -1,0 +1,53 @@
+# Sidebar fields of article pages (set and festival)
+type: group
+fields:
+  date:
+    label: Veröffentlicht am
+    type: date
+    display: DD.MM.YYYY
+    time: true
+    default: now
+    required: true
+  # Set by the page.changeStatus:after hook when a post with a future date
+  # is published: it stays a draft and site/plugins/jtes/bin/publish.php
+  # (cron) publishes it once the date has passed. Only shown while it is on;
+  # switching it off cancels the schedule.
+  scheduled:
+    label: Geplante Veröffentlichung
+    type: toggle
+    when:
+      scheduled: true
+    text:
+      - Planung aufgehoben (nach dem Speichern ein normaler Entwurf)
+      - Geht zum Datum oben automatisch online
+    help: Dieser Entwurf wurde mit einem Datum in der Zukunft veröffentlicht. Zum Abbrechen ausschalten und speichern.
+  # there is no category field: "Podcast" is a tag, festival articles
+  # are their own template, everything else is just a set
+  tags:
+    label: Tags
+    type: tags
+    options:
+      type: query
+      query: site.setValues("tags", ",")
+    help: „Podcast“ markiert eine Folge der Podcast-Reihe.
+  cover:
+    label: Titelbild
+    type: filepicker
+    max: 1
+    uploads: cover
+    query: page.images
+    layout: cards
+    image:
+      cover: true
+  # Kirby pages have no built-in author, so the Panel user who creates
+  # the page is stored here (default: true); the import maps the old
+  # WordPress authors to Panel users
+  author:
+    label: Autor*in
+    type: users
+    multiple: false
+    default: true
+    required: true
+    search: false
+  wpId:
+    type: hidden

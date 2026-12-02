@@ -1,0 +1,26 @@
+title: Startseite
+icon: home
+options:
+  delete: false
+  changeSlug: false
+  changeStatus: false
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      featured:
+        label: Slider
+        type: pagepicker
+        query: site.find("sets").children.listed
+        max: 8
+        help: Leer lassen, um die fünf neuesten Sets zu zeigen.
+  sidebar:
+    width: 1/3
+    fields:
+      perPage:
+        label: Sets pro Seite
+        type: number
+        default: 6
+        min: 3
+        step: 3

@@ -1,0 +1,19 @@
+title: Festival-Sets
+icon: star
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      intro:
+        label: Einleitung
+        type: textarea
+        size: small
+  sidebar:
+    width: 1/3
+    fields:
+      years:
+        type: pagelist
+        label: Jahrgänge
+        blueprints: festival-year
+        sortBy: title desc

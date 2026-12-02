@@ -1,0 +1,25 @@
+title: Artists
+icon: users
+options:
+  delete: false
+  changeSlug: false
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      artists:
+        type: pagelist
+        label: Artists
+        blueprints: artist
+        sortBy: title asc
+        search: true
+        limit: 50
+        info: '{{ page.sets.count }} Sets'
+  sidebar:
+    width: 1/3
+    fields:
+      intro:
+        label: Einleitung
+        type: textarea
+        size: small

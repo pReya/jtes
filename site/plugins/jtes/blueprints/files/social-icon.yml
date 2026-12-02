@@ -1,0 +1,5 @@
+title: Social-Icon
+# originals larger than 2400 px are scaled down on upload
+extends: partials/original-image
+accept:
+  mime: image/svg+xml, image/png, image/webp

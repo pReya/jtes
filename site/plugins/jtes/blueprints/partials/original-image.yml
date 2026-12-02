@@ -1,0 +1,9 @@
+# Size limit for original image files, shared by the file blueprints via
+# `extends: partials/original-image`. Kirby applies it on upload, replace
+# and template change; the content import reads it from here too. Images are scaled down to fit the box, never up,
+# and re-encoded at this quality; the format stays. The largest thumb the
+# site renders is 1284 px wide (home slider, 2x).
+create:
+  width: 2400
+  height: 2400
+  quality: 85

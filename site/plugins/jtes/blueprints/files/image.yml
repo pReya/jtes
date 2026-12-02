@@ -1,0 +1,9 @@
+title: Bild
+# originals larger than 2400 px are scaled down on upload
+extends: partials/original-image
+accept:
+  mime: image/jpeg, image/png, image/webp, image/gif, image/svg+xml
+fields:
+  alt:
+    label: Alternativtext
+    type: text

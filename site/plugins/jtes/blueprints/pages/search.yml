@@ -1,0 +1,10 @@
+title: Suche
+icon: search
+options:
+  delete: false
+  changeSlug: false
+
+fields:
+  info:
+    type: info
+    text: Diese Seite zeigt die Suchergebnisse an und hat keinen eigenen Inhalt.

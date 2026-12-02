@@ -1,0 +1,104 @@
+title: Sets
+icon: headphones
+options:
+  delete: false
+  changeSlug: false
+
+tabs:
+  sets:
+    label: Sets
+    icon: headphones
+    fields:
+      drafts:
+        type: pagelist
+        label: Entwürfe
+        status: draft
+        blueprints:
+          - set
+          - festival
+        # a single creatable blueprint, so "Hinzufügen" skips the create
+        # dialog and opens the new draft directly (see set.yml)
+        create: set
+      scheduled:
+        type: pagelist
+        label: Geplant
+        help: Mit einem Datum in der Zukunft veröffentlicht. Diese Entwürfe gehen zum angegebenen Zeitpunkt automatisch online.
+        query: site.scheduledSets
+        create: false
+        sortable: false
+        layout: table
+        empty: Keine geplanten Veröffentlichungen
+        image:
+          query: page.cover.toFile
+          cover: true
+        columns:
+          date:
+            label: Geht online am
+            type: text
+            value: '{{ page.date.toDate("dd.MM.yyyy, HH:mm") }} Uhr'
+            width: 1/4
+      published:
+        type: pagelist
+        label: Veröffentlicht
+        status: listed
+        blueprints:
+          - set
+          - festival
+        create: false
+        sortBy: date desc
+        layout: table
+        limit: 30
+        image:
+          query: page.cover.toFile
+          cover: true
+        columns:
+          number:
+            label: Nr.
+            type: text
+            value: "#{{ page.number }}"
+            width: 1/12
+          # the date handler is intl, so this is an ICU pattern
+          date:
+            label: Datum
+            # text, otherwise the Panel re-parses the value as a date
+            type: text
+            value: '{{ page.date.toDate("dd.MM.yyyy") }}'
+            width: 1/6
+      festivals:
+        type: pagelist
+        label: Festival-Artikel
+        status: all
+        blueprints:
+          - festival
+        create: festival
+        layout: list
+        limit: 10
+        sortBy: date desc
+  broken:
+    label: Defekte Player
+    icon: alert
+    fields:
+      brokenEmbeds:
+        type: pagelist
+        label: Sets mit nicht mehr verfügbaren Playern
+        help: Alle Artikel, bei denen ein Player als „Gelöscht oder offline“ markiert ist. Im Artikel unter „Player“ die URL ersetzen oder den Eintrag entfernen.
+        query: site.setsWithBrokenEmbeds
+        create: false
+        sortable: false
+        layout: table
+        limit: 50
+        search: true
+        image:
+          query: page.cover.toFile
+          cover: true
+        columns:
+          broken:
+            label: Defekte Quelle
+            type: html
+            value: "{< page.brokenEmbedLinks >}"
+            width: 1/2
+          date:
+            label: Datum
+            type: text
+            value: '{{ page.date.toDate("dd.MM.yyyy") }}'
+            width: 1/8

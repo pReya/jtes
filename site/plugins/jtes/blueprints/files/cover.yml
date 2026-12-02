@@ -1,0 +1,16 @@
+title: Titelbild
+# originals larger than 2400 px are scaled down on upload
+extends: partials/original-image
+accept:
+  mime: image/jpeg, image/png, image/webp
+  # real WordPress covers go down to ~550px; 480 matches the smallest srcset size
+  minwidth: 480
+
+fields:
+  alt:
+    label: Alternativtext
+    type: text
+  caption:
+    label: Bildunterschrift
+    type: text
+    help: Erscheint unter dem Titelbild, z. B. der Fotocredit.
